@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>국가유산 여권 스탬프</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#264e3e">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Serif KR & Pretendard/Inter -->
@@ -1861,6 +1863,13 @@
       initEvents();
       renderAll();
     });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
   </script>
 </body>
 </html>
