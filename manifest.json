@@ -1,36 +1,19 @@
-const CACHE_NAME = 'heritage-passport-v1';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
-});
+{
+  "name": "국가유산 방문자 여권 스탬프",
+  "short_name": "국가유산 여권",
+  "description": "국가유산 방문 캠페인 여권 1·2 스탬프 투어 기록 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#264e3e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23264e3e'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%23d4af37' stroke-width='18'/%3E%3Ccircle cx='256' cy='256' r='148' fill='none' stroke='%23f6f3ec' stroke-width='6' stroke-dasharray='12 10'/%3E%3Ctext x='256' y='242' text-anchor='middle' fill='%23f6f3ec' font-size='78' font-weight='bold' font-family='sans-serif'%3E%EA%B5%AD%EA%B0%80%3C/text%3E%3Ctext x='256' y='324' text-anchor='middle' fill='%23d4af37' font-size='78' font-weight='bold' font-family='sans-serif'%3E%EC%9C%A0%EC%82%B0%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
